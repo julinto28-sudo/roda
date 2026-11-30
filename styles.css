@@ -60,6 +60,22 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   padding: 22px 0 42px;
 }
 .dashboard { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+.dashboard-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+@media (max-width: 480px) {
+  .dashboard-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .dashboard-screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 .topbar, .brand, .section-heading, .odometer-top, .odo-form, .service-row, .service-feature-top, .history-item {
   display: flex;
@@ -95,6 +111,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   border-radius: 14px;
   background: var(--surface);
   color: var(--text);
+}
+
+.section-block:first-child {
+  margin-top: 0;
 }
 .topbar-actions { display: flex; gap: 8px; }
 .theme-toggle .theme-icon-dark { display: none; }
@@ -226,6 +246,7 @@ h1 span { color: var(--muted); }
 .odo-correction-button { min-height: 44px; margin-top: 8px; padding: 0 10px; border: 1px solid rgba(237, 243, 238, .16); border-radius: 11px; background: rgba(9, 20, 23, .18); color: #d3e2d9; font-size: 11px; font-weight: 600; }
 
 .section-block { margin-top: 34px; }
+.section-block:first-child { margin-top: 0; }
 .section-heading { align-items: flex-end; margin-bottom: 15px; }
 .section-heading .eyebrow { margin-bottom: 7px; }
 .section-heading h2 { margin: 0; font: 600 19px ui-sans-serif, system-ui, sans-serif; letter-spacing: -.35px; }
