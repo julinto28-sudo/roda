@@ -40,6 +40,7 @@
 :root[data-theme="light"] .manage-parts-button { border-color: rgba(30, 48, 38, .13); background: rgba(255, 255, 255, .78); }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   min-width: 320px;
@@ -260,6 +261,23 @@ h1 span { color: var(--muted); }
   font-weight: 700;
 }
 .item-count { border-color: var(--line); background: var(--surface); color: var(--muted); }
+.service-needed {
+  grid-column: 1 / -1;
+  padding: 20px;
+  border: 1px solid rgba(255, 131, 122, .35);
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgba(255, 131, 122, .12), rgba(255, 131, 122, .03));
+}
+.service-needed[hidden] { display: none; }
+.service-needed-copy { margin: 8px 0 16px; color: var(--muted); font-size: 12px; }
+.service-needed-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.service-needed-item { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.service-needed-item .row-icon { width: 36px; height: 36px; font-size: 16px; }
+.service-needed-copy-wrap { min-width: 0; flex: 1; }
+.service-needed-name { overflow: hidden; margin: 0; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.service-needed-due { margin: 3px 0 0; color: var(--red); font-size: 10px; font-weight: 700; }
+.service-needed-item .done-button { min-width: 64px; border-color: rgba(255, 131, 122, .35); color: var(--red); }
+
 .service-feature {
   padding: 19px;
   border: 1px solid rgba(255, 178, 107, .13);

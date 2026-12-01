@@ -118,6 +118,9 @@ const activityCount = document.querySelector("#activity-count");
 const currentOdo = document.querySelector("#current-odo");
 const odoInput = document.querySelector("#odo-input");
 const odoFeedback = document.querySelector("#odo-feedback");
+const serviceNeeded = document.querySelector("#service-needed");
+const serviceNeededCount = document.querySelector("#service-needed-count");
+const serviceNeededList = document.querySelector("#service-needed-list");
 const nextCard = document.querySelector("#next-service-card");
 const nextStatus = document.querySelector("#next-status");
 const serviceList = document.querySelector("#service-list");
@@ -235,6 +238,33 @@ function createElement(tag, className, text) {
   if (className) element.className = className;
   if (text !== undefined) element.textContent = text;
   return element;
+}
+
+function renderServiceNeeded() {
+  const overdue = getVisibleServices()
+    .map(service => ({ service, ...getServiceStatus(service) }))
+    .filter(({ remaining }) => remaining <= 0)
+    .sort((a, b) => a.remaining - b.remaining);
+  const allDue = overdue.length > 0 && overdue.length === getVisibleServices().length;
+  serviceNeeded.hidden = !allDue;
+  serviceNeededCount.textContent = `${overdue.length} part`;
+  serviceNeededList.replaceChildren();
+  if (!allDue) return;
+
+  overdue.forEach(({ service, remaining }) => {
+    const item = createElement("div", "service-needed-item");
+    item.append(createElement("span", "row-icon", service.icon));
+    const copy = createElement("div", "service-needed-copy-wrap");
+    copy.append(createElement("p", "service-needed-name", service.name));
+    copy.append(createElement("p", "service-needed-due", `${formatKm(Math.abs(remaining))} km lewat`));
+    item.append(copy);
+    const done = createElement("button", "done-button", "Ganti");
+    done.type = "button";
+    done.setAttribute("aria-label", `Catat penggantian ${service.name} di odometer ${formatKm(state.odometer)} kilometer`);
+    done.addEventListener("click", () => markServiceDone(service.id));
+    item.append(done);
+    serviceNeededList.append(item);
+  });
 }
 
 function renderNextService() {
@@ -543,6 +573,7 @@ function render() {
   currentOdo.textContent = formatKm(state.odometer);
   correctInitialOdoButton.hidden = !canCorrectInitialOdometer();
   correctLastOdoButton.hidden = !canCorrectLastOdometer();
+  renderServiceNeeded();
   renderNextService();
   renderServices();
   renderHistory();
